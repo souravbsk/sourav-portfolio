@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useOptimistic, useState, useTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -13,38 +13,36 @@ import {
 import { toast } from "sonner";
 
 import { DeleteButton } from "@/components/admin/delete-button";
+import { ProjectDialog } from "@/components/projects/project-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { apiRequest } from "@/lib/admin-client";
-import { cn, externalHref, truncate } from "@/lib/utils";
+import { selectedWork } from "@/lib/selected-work";
+import { cn, externalHref, stripHtml, truncate } from "@/lib/utils";
 import type { ProjectData } from "@/types/content";
 
 export function AdminProjectList({ projects }: { projects: ProjectData[] }) {
   const router = useRouter();
-  const [items, setItems] = useState(projects);
+  const [items, setItems] = useOptimistic(projects);
+  const [preview, setPreview] = useState<ProjectData | null>(null);
   const [draggingId, setDraggingId] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
+  const [saving, startSaving] = useTransition();
+  const showcase = selectedWork(items);
 
-  useEffect(() => {
-    setItems(projects);
-  }, [projects]);
-
-  async function persist(next: ProjectData[]) {
-    setItems(next);
-    setSaving(true);
-    try {
-      await apiRequest("/api/projects/reorder", {
-        method: "PATCH",
-        body: JSON.stringify({ ids: next.map((item) => item._id) }),
-      });
-      toast.success("Order saved");
-      router.refresh();
-    } catch (error) {
-      setItems(projects);
-      toast.error(error instanceof Error ? error.message : "Could not save order");
-    } finally {
-      setSaving(false);
-    }
+  function persist(next: ProjectData[]) {
+    startSaving(async () => {
+      setItems(next);
+      try {
+        await apiRequest("/api/projects/reorder", {
+          method: "PATCH",
+          body: JSON.stringify({ ids: next.map((item) => item._id) }),
+        });
+        toast.success("Order saved");
+        router.refresh();
+      } catch (error) {
+        toast.error(error instanceof Error ? error.message : "Could not save order");
+      }
+    });
   }
 
   function move(fromId: string, toId: string) {
@@ -61,8 +59,9 @@ export function AdminProjectList({ projects }: { projects: ProjectData[] }) {
   return (
     <div className="space-y-2.5">
       <p className="text-sm text-muted-foreground">
-        Drag the handle to change the public order. Newest projects land at the
-        top until you rearrange them.
+        All projects appear in the slider and archive. React, Next.js and MERN
+        come first, then WordPress, then other work. Featured projects lead each
+        group. Drag to set the order within each group and status.
         {saving ? " Saving…" : null}
       </p>
 
@@ -70,7 +69,7 @@ export function AdminProjectList({ projects }: { projects: ProjectData[] }) {
         {items.map((project) => (
           <li
             key={project._id}
-            draggable
+            draggable={!saving}
             onDragStart={() => setDraggingId(project._id)}
             onDragEnd={() => setDraggingId(null)}
             onDragOver={(event) => {
@@ -79,7 +78,7 @@ export function AdminProjectList({ projects }: { projects: ProjectData[] }) {
             }}
             onDrop={(event) => {
               event.preventDefault();
-              if (!draggingId) return;
+              if (!draggingId || saving) return;
               const next = move(draggingId, project._id);
               setDraggingId(null);
               if (next !== items) void persist(next);
@@ -115,7 +114,18 @@ export function AdminProjectList({ projects }: { projects: ProjectData[] }) {
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="truncate font-medium">{project.title}</p>
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-label={`Preview details for ${project.title}`}
+                  className="cursor-pointer text-left font-medium wrap-anywhere hover:text-cyan-brand hover:underline"
+                  onClick={() => setPreview(project)}
+                >
+                  {project.title}
+                </button>
+                <Badge variant="cyan">
+                  {project === showcase[0] ? "Homepage lead" : `Slider #${showcase.indexOf(project) + 1}`}
+                </Badge>
                 {project.status === "special" && (
                   <Badge variant="violet">Featured</Badge>
                 )}
@@ -123,7 +133,7 @@ export function AdminProjectList({ projects }: { projects: ProjectData[] }) {
 
               {project.description && (
                 <p className="mt-0.5 text-sm text-muted-foreground">
-                  {truncate(project.description, 96)}
+                  {truncate(stripHtml(project.description), 96)}
                 </p>
               )}
 
@@ -135,6 +145,18 @@ export function AdminProjectList({ projects }: { projects: ProjectData[] }) {
             </div>
 
             <div className="flex shrink-0 items-center gap-1">
+              {project !== items[0] && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={saving}
+                  aria-label={`Move ${project.title} to the top of the project list`}
+                  onClick={() => void persist(move(project._id, items[0]!._id))}
+                >
+                  Move to top
+                </Button>
+              )}
               {project.liveLink && (
                 <Button
                   asChild
@@ -172,6 +194,7 @@ export function AdminProjectList({ projects }: { projects: ProjectData[] }) {
           </li>
         ))}
       </ul>
+      <ProjectDialog project={preview} onOpenChange={(open) => { if (!open) setPreview(null); }} />
     </div>
   );
 }

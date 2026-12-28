@@ -173,6 +173,8 @@ function normaliseProjects(docs: unknown[]): ProjectData[] {
   return (serialize(docs) as Record<string, unknown>[]).map((doc) => ({
     _id: String(doc._id),
     title: (doc.title as string) ?? "Untitled project",
+    role: (doc.role as string) ?? "",
+    outcome: (doc.outcome as string) ?? "",
     description: (doc.description as string) ?? "",
     liveLink: (doc.liveLink as string) ?? "",
     clientLink: (doc.clientLink as string) ?? "",

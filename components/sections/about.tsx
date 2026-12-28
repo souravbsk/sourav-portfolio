@@ -2,7 +2,6 @@ import Image from "next/image";
 import { MapPinIcon, MailIcon, PhoneIcon } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
-import { SectionHeading } from "@/components/site/section-heading";
 import type { ProfileData } from "@/types/content";
 
 export function About({ profile }: { profile: ProfileData }) {
@@ -21,10 +20,8 @@ export function About({ profile }: { profile: ProfileData }) {
   }[];
 
   return (
-    <section id="about" className="scroll-mt-[-4rem] py-16 md:scroll-mt-[-5rem] md:py-20">
+    <div className="overflow-x-clip pb-16 md:pb-20">
       <div className="container-page">
-        <SectionHeading eyebrow="01 — About" title="A little context" />
-
         <div className="mt-8 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
           <Reveal direction="right">
             <div className="panel panel-glow relative overflow-hidden p-2">
@@ -50,7 +47,7 @@ export function About({ profile }: { profile: ProfileData }) {
             </div>
           </Reveal>
 
-          <div className="space-y-6">
+          <div className="min-w-0 space-y-6 wrap-anywhere">
             <Reveal direction="left">
               <p className="max-w-2xl text-base leading-[1.8] text-muted-foreground md:text-lg">
                 {profile.bio}
@@ -77,6 +74,6 @@ export function About({ profile }: { profile: ProfileData }) {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useScroll, useSpring, useTransform } from "motion/react";
+
+import { useMediaQuery } from "@/hooks/use-media-query";
 
 /**
  * Site-wide atmosphere: a lagged spotlight that tracks the pointer, plus two
@@ -9,7 +11,7 @@ import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "mo
  * other components can react without extra React state per frame.
  */
 export function MotionStage() {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, {
     stiffness: 140,

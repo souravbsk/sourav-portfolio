@@ -25,11 +25,11 @@ export default async function HomePage() {
 
   return (
     <>
+      <Work projects={projects} profile={profile} />
+      <Experience items={experiences} />
+      <Skills skills={skills} />
       <Hero profile={profile} />
       <About profile={profile} />
-      <Skills skills={skills} />
-      <Work projects={projects} />
-      <Experience items={experiences} />
       <Contact profile={profile} />
     </>
   );

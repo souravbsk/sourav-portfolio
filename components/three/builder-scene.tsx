@@ -1,7 +1,6 @@
 "use client";
 
-import { useReducedMotion } from "motion/react";
-
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { cn } from "@/lib/utils";
 
 /**
@@ -9,7 +8,7 @@ import { cn } from "@/lib/utils";
  * CSS-only so it stays light, theme-aware, and readable on a phone.
  */
 export function BuilderScene({ className }: { className?: string }) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
 
   return (
     <div

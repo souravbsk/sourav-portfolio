@@ -32,12 +32,12 @@ import { cn } from "@/lib/utils";
 const NAV = [
   { href: "/admin", label: "Overview", icon: LayoutDashboardIcon },
   { href: "/admin/projects", label: "Projects", icon: FolderIcon },
+  { href: "/admin/experience", label: "Experience", icon: BriefcaseIcon },
+  { href: "/admin/skills", label: "Skills", icon: SparklesIcon },
+  { href: "/admin/profile", label: "Profile", icon: UserIcon },
   { href: "/admin/products", label: "Products", icon: PackageIcon },
   { href: "/admin/blog", label: "Blog", icon: NotebookPenIcon },
   { href: "/admin/tools", label: "Tools", icon: WrenchIcon },
-  { href: "/admin/skills", label: "Skills", icon: SparklesIcon },
-  { href: "/admin/experience", label: "Experience", icon: BriefcaseIcon },
-  { href: "/admin/profile", label: "Profile", icon: UserIcon },
   { href: "/admin/messages", label: "Messages", icon: InboxIcon },
 ];
 

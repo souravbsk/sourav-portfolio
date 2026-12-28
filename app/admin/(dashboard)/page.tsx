@@ -16,6 +16,7 @@ import { AdminCard, AdminPageHeader } from "@/components/admin/admin-page";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getAdminCounts, getMessages, getProjects } from "@/lib/content";
+import { selectedWork } from "@/lib/selected-work";
 import { formatDate } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -112,22 +113,23 @@ export default async function AdminOverviewPage() {
           </Button>
         </AdminCard>
 
-        <AdminCard title="Recent projects">
+        <AdminCard title="First in the homepage slider">
           {projects.length === 0 ? (
             <p className="text-sm text-muted-foreground">No projects yet.</p>
           ) : (
             <ul className="space-y-2">
-              {projects.slice(0, 5).map((project) => (
+              {selectedWork(projects).slice(0, 3).map((project, index) => (
                 <li
                   key={project._id}
                   className="flex items-center gap-3 rounded-lg border border-border p-2.5"
                 >
+                  <span className="font-mono text-xs text-cyan-brand">0{index + 1}</span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium">
                       {project.title}
                     </p>
                     <p className="truncate text-xs text-muted-foreground">
-                      {project.skills.slice(0, 4).join(" · ")}
+                      {project.role || project.skills.slice(0, 4).join(" · ")}
                     </p>
                   </div>
                   <Button
@@ -148,9 +150,10 @@ export default async function AdminOverviewPage() {
       <AdminCard title="Jump to" className="mt-5">
         <div className="flex flex-wrap gap-2">
           {[
-            { href: "/admin/profile", label: "Profile & resume", icon: UserIcon },
-            { href: "/admin/skills", label: "Skills", icon: SparklesIcon },
+            { href: "/admin/projects", label: "Manage project order", icon: FolderIcon },
             { href: "/admin/experience", label: "Experience", icon: BriefcaseIcon },
+            { href: "/admin/skills", label: "Skills", icon: SparklesIcon },
+            { href: "/admin/profile", label: "Profile & resume", icon: UserIcon },
             { href: "/admin/products", label: "Products", icon: PackageIcon },
             { href: "/admin/tools", label: "Tools", icon: WrenchIcon },
           ].map((item) => (

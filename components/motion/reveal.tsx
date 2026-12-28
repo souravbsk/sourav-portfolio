@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "motion/react";
+import { motion, type Variants } from "motion/react";
 
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { cn } from "@/lib/utils";
 
 type Direction = "up" | "down" | "left" | "right" | "none";
@@ -39,7 +40,7 @@ export function Reveal({
   duration = 0.55,
   as = "div",
 }: RevealProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const offset = OFFSET[direction];
 
   const variants: Variants = prefersReducedMotion
@@ -87,7 +88,7 @@ export function RevealGroup({
   delay?: number;
   as?: "div" | "ul" | "section";
 }) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const MotionTag = motion[as];
 
   return (
@@ -119,7 +120,7 @@ export function RevealItem({
   className?: string;
   as?: "div" | "li" | "article";
 }) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const MotionTag = motion[as];
 
   return (

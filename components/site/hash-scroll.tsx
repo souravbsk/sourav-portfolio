@@ -10,16 +10,11 @@ export function HashScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (location.hash.length <= 1) return;
-
-    const timer = window.setTimeout(() => {
-      scrollToHash(location.hash);
-    }, 80);
-
     function onPopState() {
       if (location.hash.length > 1) scrollToHash(location.hash);
     }
 
+    const timer = window.setTimeout(onPopState, 80);
     window.addEventListener("popstate", onPopState);
     return () => {
       window.clearTimeout(timer);

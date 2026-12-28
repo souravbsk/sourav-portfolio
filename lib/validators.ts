@@ -25,6 +25,8 @@ const slug = z
 const stringArray = z.array(z.string().trim().min(1).max(120)).max(40).default([]);
 
 export const projectCreateSchema = z.object({
+  role: z.string().trim().max(90).default(""),
+  outcome: z.string().trim().max(200).default(""),
   title: z.string().trim().min(1, "Title is required").max(160),
   description: z.string().trim().max(5000).default(""),
   liveLink: optionalUrlish,

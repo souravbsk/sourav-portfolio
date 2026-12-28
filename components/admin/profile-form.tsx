@@ -82,7 +82,7 @@ export function ProfileForm({ profile }: { profile: ProfileData }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      <AdminCard title="Identity" description="Drives the hero and the header.">
+      <AdminCard title="Identity" description="Shown in the portfolio and About section.">
         <div className="space-y-4">
           <FieldRow>
             <Field id="name" label="Name" error={errors.name}>
@@ -112,7 +112,7 @@ export function ProfileForm({ profile }: { profile: ProfileData }) {
           <Field
             id="headline"
             label="Headline"
-            hint="The paragraph directly under the typewriter in the hero."
+            hint="Your introduction in About."
             error={errors.headline}
           >
             <Textarea
@@ -126,7 +126,7 @@ export function ProfileForm({ profile }: { profile: ProfileData }) {
           <Field
             id="roles"
             label="Typewriter roles"
-            hint="Cycled in the hero. The first one also appears on the resume."
+            hint="Cycled in About. The first one also appears on the resume."
             error={errors.roles}
           >
             <TagInput
@@ -206,7 +206,7 @@ export function ProfileForm({ profile }: { profile: ProfileData }) {
 
       <AdminCard
         title="Social links"
-        description="Shown in the hero, the footer, the contact section and the resume."
+        description="Shown in About, the footer, the contact section and the resume."
       >
         <RepeatableList<Social>
           items={form.socials}
@@ -251,8 +251,8 @@ export function ProfileForm({ profile }: { profile: ProfileData }) {
       </AdminCard>
 
       <AdminCard
-        title="Hero stats"
-        description="The three figures under the hero. Keep them true."
+        title="About stats"
+        description="Your career highlights in About."
       >
         <RepeatableList<Stat>
           items={form.stats}

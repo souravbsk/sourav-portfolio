@@ -1,12 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 
 import { ProjectCard } from "@/components/projects/project-card";
 import { ProjectDialog } from "@/components/projects/project-dialog";
 import { RoleFitBar } from "@/components/projects/role-fit-bar";
 import { fitLabel, matchRoleToProjects, type RoleFitResult } from "@/lib/role-fit";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { cn } from "@/lib/utils";
 import type { ProjectData } from "@/types/content";
 
@@ -28,7 +29,7 @@ export function ProjectGrid({
 }) {
   const [skill, setSkill] = useState("all");
   const [fit, setFit] = useState<RoleFitResult | null>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
 
   // The open project is derived from an id rather than held as its own copy of
   // the object, so an edit that changes the list is reflected in an open dialog

@@ -38,7 +38,7 @@ export function Contact({ profile }: { profile: ProfileData }) {
   return (
     <section
       id="contact"
-      className="min-h-[calc(100dvh-3.5rem)] scroll-mt-[-4rem] py-16 md:scroll-mt-[-5rem] md:py-20"
+      className="min-h-[calc(100dvh-3.5rem)] scroll-mt-[-4rem] overflow-x-clip py-16 md:scroll-mt-[-5rem] md:py-20"
     >
       <div className="container-page">
         <SectionHeading
@@ -47,7 +47,7 @@ export function Contact({ profile }: { profile: ProfileData }) {
           description="Tell me what you are building. I read every message and reply to the ones I can genuinely help with."
         />
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[0.85fr_1.15fr]">
           <Reveal direction="right" className="space-y-3">
             {details.map((detail) => {
               const content = (

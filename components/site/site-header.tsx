@@ -21,10 +21,10 @@ import { cn, externalHref } from "@/lib/utils";
 import type { BlogPostData, ProductData, ProjectData } from "@/types/content";
 
 const NAV_LINKS = [
-  { href: "/#about", label: "About" },
-  { href: "/#skills", label: "Skills" },
-  { href: "/#work", label: "Work" },
+  { href: "/#work", label: "Projects" },
   { href: "/#experience", label: "Experience" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#about", label: "About" },
   { href: "/blog", label: "Writing" },
   { href: "/resume", label: "Resume" },
 ];
@@ -94,7 +94,7 @@ export function SiteHeader({
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+          <nav className="hidden items-center gap-1 min-[1140px]:flex" aria-label="Main">
             {NAV_LINKS.map((link) => {
               const active =
                 link.href.startsWith("/#")
@@ -142,7 +142,7 @@ export function SiteHeader({
                 <Button
                   variant="outline"
                   size="icon-sm"
-                  className="lg:hidden"
+                  className="min-[1140px]:hidden"
                   aria-label="Open menu"
                 >
                   <MenuIcon />

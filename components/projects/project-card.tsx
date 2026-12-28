@@ -9,8 +9,8 @@ import {
   ImageIcon,
   SparklesIcon,
 } from "lucide-react";
-import { useReducedMotion } from "motion/react";
 
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { cn, stripHtml, truncate } from "@/lib/utils";
 import type { ProjectData } from "@/types/content";
 
@@ -44,6 +44,7 @@ export function ProjectCard({
   fitLabel?: string;
 }) {
   const isSpecial = project.status === "special";
+  const images = projectImages(project);
   const visibleSkills = project.skills.slice(0, 4);
   const extraSkills = project.skills.length - visibleSkills.length;
 
@@ -72,7 +73,8 @@ export function ProjectCard({
         }}
       />
       <ProjectCardSlider
-        images={projectImages(project)}
+        key={images.join("\0")}
+        images={images}
         title={project.title}
         indexLabel={String(index + 1).padStart(2, "0")}
         priority={priority}
@@ -101,9 +103,10 @@ export function ProjectCard({
           {project.title}
         </h3>
 
-        {project.description && (
+        {project.role && <p className="text-sm font-medium text-cyan-brand">{project.role}</p>}
+        {(project.outcome || project.description) && (
           <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-            {truncate(stripHtml(project.description), 110)}
+            {truncate(project.outcome || stripHtml(project.description), 110)}
           </p>
         )}
 
@@ -145,9 +148,8 @@ function ProjectCardSlider({
 }) {
   const [slide, setSlide] = useState(0);
   const [paused, setPaused] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const count = images.length;
-  const imageKey = images.join("\0");
 
   const step = useCallback(
     (delta: number) => {
@@ -163,10 +165,6 @@ function ProjectCardSlider({
     const timer = window.setInterval(() => step(1), SLIDE_MS);
     return () => window.clearInterval(timer);
   }, [count, paused, prefersReducedMotion, step]);
-
-  useEffect(() => {
-    setSlide(0);
-  }, [imageKey]);
 
   return (
     <div

@@ -76,9 +76,6 @@ export function scrollToHash(hash: string) {
     window.scrollY + node.getBoundingClientRect().top + paddingTop - navOffset,
   );
 
-  const html = document.documentElement;
-  html.style.setProperty("scroll-behavior", "auto", "important");
-  window.scrollTo({ top, behavior: "instant" });
-  html.style.removeProperty("scroll-behavior");
+  window.scrollTo({ top, behavior: "auto" });
   return true;
 }

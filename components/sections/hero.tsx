@@ -8,6 +8,7 @@ import { Typewriter } from "@/components/motion/typewriter";
 import { HashLink } from "@/components/site/hash-link";
 import { SocialIcon } from "@/components/site/social-icon";
 import { HeroVisual } from "@/components/three/hero-visual";
+import { SectionHeading } from "@/components/site/section-heading";
 import { Button } from "@/components/ui/button";
 import { resumeDownloadHref } from "@/lib/resume";
 import { externalHref } from "@/lib/utils";
@@ -15,7 +16,7 @@ import type { ProfileData } from "@/types/content";
 
 export function Hero({ profile }: { profile: ProfileData }) {
   return (
-    <section id="hero" className="relative overflow-hidden pt-24 pb-10 md:pt-28 md:pb-12">
+    <section id="about" className="relative scroll-mt-[-4rem] overflow-hidden pt-16 pb-8 md:scroll-mt-[-5rem] md:pt-20">
       {/* Two quiet background layers only: a blueprint grid fading out, and a
           single violet bloom behind the 3D object. */}
       <div
@@ -24,6 +25,7 @@ export function Hero({ profile }: { profile: ProfileData }) {
       />
 
       <div className="container-page relative">
+        <SectionHeading eyebrow="04 — About" title={profile.name} />
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6">
           <div className="order-2 lg:order-1">
             <Reveal direction="right" className="flex items-center gap-3">
@@ -36,12 +38,6 @@ export function Hero({ profile }: { profile: ProfileData }) {
                   {profile.availability}
                 </span>
               )}
-            </Reveal>
-
-            <Reveal direction="right" delay={0.06} className="mt-5">
-              <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-                {profile.name}
-              </h1>
             </Reveal>
 
             <Reveal direction="right" delay={0.12} className="mt-3">

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ProjectGrid } from "@/components/projects/project-grid";
 import { SectionHeading } from "@/components/site/section-heading";
 import { getProjects } from "@/lib/content";
+import { selectedWork } from "@/lib/selected-work";
 
 export const dynamic = "force-dynamic";
 
@@ -23,14 +24,14 @@ export default async function ProjectsPage({
       <SectionHeading
         eyebrow="Archive"
         title="Every project"
-        description="The full set, newest first. Open any card for screenshots and source links."
+        description="Filter by technology or open a project for screenshots and source links."
       />
 
       {/* Keyed on the deep link so navigating from ?open=a to ?open=b remounts
           the grid and opens the new project, instead of keeping stale state. */}
       <ProjectGrid
         key={open ?? "none"}
-        projects={projects}
+        projects={selectedWork(projects)}
         openId={open}
         showFilter
       />

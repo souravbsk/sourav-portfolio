@@ -5,6 +5,8 @@ import { PROJECT_CATEGORIES, PROJECT_STATUSES } from "@/lib/taxonomy";
 const projectSchema = new Schema(
   {
     title: { type: String, required: true, trim: true, maxlength: 160 },
+    role: { type: String, default: "", trim: true, maxlength: 90 },
+    outcome: { type: String, default: "", trim: true, maxlength: 200 },
     description: { type: String, default: "", trim: true, maxlength: 5000 },
     liveLink: { type: String, default: "", trim: true },
     clientLink: { type: String, default: "", trim: true },

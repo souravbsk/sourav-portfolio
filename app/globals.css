@@ -226,6 +226,23 @@
 }
 
 @layer components {
+  .project-stage {
+    background:
+      radial-gradient(ellipse at 0% 100%, #195580, transparent 66%),
+      radial-gradient(ellipse at 100% 100%, #8568ed, transparent 75%),
+      linear-gradient(125deg, #66f1da, #348cba 52%, #433580);
+  }
+
+  .project-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to right, #ffffff18 1px, transparent 1px),
+      linear-gradient(to bottom, #ffffff18 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
   .container-page {
     width: 100%;
     max-width: 76rem;

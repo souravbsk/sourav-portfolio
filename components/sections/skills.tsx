@@ -27,9 +27,8 @@ export function Skills({ skills }: { skills: SkillData[] }) {
     <section id="skills" className="scroll-mt-[-4rem] py-16 md:scroll-mt-[-5rem] md:py-20">
       <div className="container-page">
         <SectionHeading
-          eyebrow="02 — Toolkit"
+          eyebrow="03 — Skills"
           title="What I build with"
-          description="Grouped by where each one sits in a project rather than listed as one long wall of logos."
         />
 
         <div className="mt-8 space-y-8">

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useReducedMotion } from "motion/react";
+
+import { useMediaQuery } from "@/hooks/use-media-query";
 
 type Phase = "typing" | "holding" | "deleting";
 
@@ -32,7 +33,7 @@ export function Typewriter({
   deleteSpeed?: number;
   holdMs?: number;
 }) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [state, setState] = useState<State>({
     index: 0,
     length: 0,

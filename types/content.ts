@@ -95,6 +95,8 @@ export type ProductData = {
 export type ProjectData = {
   _id: string;
   title: string;
+  role: string;
+  outcome: string;
   description: string;
   liveLink: string;
   clientLink: string;

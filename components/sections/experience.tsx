@@ -29,7 +29,7 @@ export function Experience({ items }: { items: ExperienceData[] }) {
   return (
     <section id="experience" className="scroll-mt-[-4rem] py-16 md:scroll-mt-[-5rem] md:py-20">
       <div className="container-page">
-        <SectionHeading eyebrow="04 — Experience" title="Where I have worked" />
+        <SectionHeading eyebrow="02 — Experience" title="Where I have worked" />
 
         <RevealGroup as="ul" stagger={0.1} className="relative mt-8">
           {/* Single hairline rail behind the markers rather than a per-item

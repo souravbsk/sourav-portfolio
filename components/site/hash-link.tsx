@@ -6,7 +6,7 @@ import { scrollToHash } from "@/lib/utils";
 
 /**
  * In-page section link. Lives in a client component so Server Components
- * (Hero) can use it without passing an `onClick` across the boundary.
+ * can use it without passing an `onClick` across the boundary.
  */
 export function HashLink({
   href,
@@ -18,6 +18,7 @@ export function HashLink({
       href={href}
       {...props}
       onClick={(event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         const hashIndex = href.indexOf("#");
         if (hashIndex === -1) return;
 

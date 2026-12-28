@@ -30,6 +30,8 @@ import { RichTextEditor } from "./rich-text-editor";
 
 type FormState = {
   title: string;
+  role: string;
+  outcome: string;
   description: string;
   liveLink: string;
   clientLink: string;
@@ -44,6 +46,8 @@ type FormState = {
 function initialState(project?: ProjectData): FormState {
   return {
     title: project?.title ?? "",
+    role: project?.role ?? "",
+    outcome: project?.outcome ?? "",
     description: project?.description ?? "",
     liveLink: project?.liveLink ?? "",
     clientLink: project?.clientLink ?? "",
@@ -109,6 +113,31 @@ export function ProjectForm({ project }: { project?: ProjectData }) {
               required
               placeholder="Project name"
               aria-invalid={Boolean(errors.title)}
+            />
+          </Field>
+
+          <Field id="role" label="Your role" error={errors.role}>
+            <Input
+              id="role"
+              value={form.role}
+              maxLength={90}
+              onChange={(event) => set("role", event.target.value)}
+              placeholder="e.g. Frontend developer"
+            />
+          </Field>
+
+          <Field
+            id="outcome"
+            label="Project outcome"
+            hint="One sentence about what changed for users. This appears on the homepage and in project details."
+            error={errors.outcome}
+          >
+            <Textarea
+              id="outcome"
+              value={form.outcome}
+              maxLength={200}
+              onChange={(event) => set("outcome", event.target.value)}
+              placeholder="What problem did your contribution solve?"
             />
           </Field>
 
@@ -229,7 +258,7 @@ export function ProjectForm({ project }: { project?: ProjectData }) {
             </Select>
           </Field>
 
-          <Field label="Status" error={errors.status}>
+          <Field label="Status" hint="Featured projects appear first within their technology group." error={errors.status}>
             <Select
               value={form.status}
               onValueChange={(value) =>
