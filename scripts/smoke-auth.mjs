@@ -7,6 +7,7 @@
 const base = process.env.SMOKE_BASE ?? "http://localhost:3000";
 
 const cases = [
+  ["POST", "/api/upload/project-video"],
   ["POST", "/api/projects"],
   ["PATCH", "/api/projects/reorder"],
   ["PATCH", "/api/projects/64b7f1c2a1b2c3d4e5f60718"],

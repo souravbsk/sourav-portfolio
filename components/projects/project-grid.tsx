@@ -150,6 +150,7 @@ export function ProjectGrid({
             >
               <ProjectCard
                 project={project}
+                videoSuspended={Boolean(active)}
                 onOpen={(item) => setOpenedId(item._id)}
                 priority={index < 3}
                 index={index}

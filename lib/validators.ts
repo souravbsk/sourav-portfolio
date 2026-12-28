@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { PROJECT_VIDEO_URL } from "@/lib/project-media";
 import {
   EXPERIENCE_ICONS,
   PROJECT_CATEGORIES,
@@ -24,7 +25,7 @@ const slug = z
 
 const stringArray = z.array(z.string().trim().min(1).max(120)).max(40).default([]);
 
-export const projectCreateSchema = z.object({
+const projectFields = z.object({
   role: z.string().trim().max(90).default(""),
   outcome: z.string().trim().max(200).default(""),
   title: z.string().trim().min(1, "Title is required").max(160),
@@ -34,13 +35,24 @@ export const projectCreateSchema = z.object({
   serverLink: optionalUrlish,
   skills: stringArray,
   PhotoUrl: optionalUrlish,
+  coverType: z.enum(["image", "video"]).optional(),
+  coverVideo: z.string().trim().max(600).refine(
+    (value) => value === "" || PROJECT_VIDEO_URL.test(value),
+    "Choose an uploaded project video.",
+  ).optional(),
   projectSS: z.array(z.string().trim().min(1)).max(24).default([]),
   status: z.enum(["special", "normal"]).default("normal"),
   category: z.enum(PROJECT_CATEGORIES).default("react"),
   order: z.number().int().min(-9999).max(9999).default(0),
 });
 
-export const projectUpdateSchema = projectCreateSchema.partial();
+function hasCoverMedia(data: { coverType?: string; coverVideo?: string }) {
+  return data.coverType !== "video" || Boolean(data.coverVideo);
+}
+
+const missingVideo = { path: ["coverVideo"], message: "Upload a video or select Image." };
+export const projectCreateSchema = projectFields.refine(hasCoverMedia, missingVideo);
+export const projectUpdateSchema = projectFields.partial().refine(hasCoverMedia, missingVideo);
 
 export const projectReorderSchema = z.object({
   ids: z.array(z.string().min(1)).min(1).max(200),

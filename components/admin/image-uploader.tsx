@@ -18,13 +18,21 @@ export function ImageUploader({
   value,
   onChange,
   multiple = false,
+  disabled = false,
   label = "Image",
+  onUploadChange,
+  onMakeCover,
+  activeCover,
   id,
 }: {
   value: string[];
   onChange: (urls: string[]) => void;
   multiple?: boolean;
+  disabled?: boolean;
   label?: string;
+  onUploadChange?: (busy: boolean) => void;
+  onMakeCover?: (url: string) => void;
+  activeCover?: string;
   id?: string;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -32,11 +40,12 @@ export function ImageUploader({
   const [dragging, setDragging] = useState(false);
 
   async function handleFiles(fileList: FileList | null) {
-    if (!fileList || fileList.length === 0) return;
+    if (disabled || uploading || !fileList || fileList.length === 0) return;
 
     const files = Array.from(fileList).slice(0, multiple ? 8 : 1);
 
     setUploading(true);
+    onUploadChange?.(true);
     try {
       const result = await uploadImages(files);
       onChange(multiple ? [...value, ...result.urls] : [result.urls[0]!]);
@@ -47,6 +56,7 @@ export function ImageUploader({
       toast.error(error instanceof Error ? error.message : "Upload failed");
     } finally {
       setUploading(false);
+      onUploadChange?.(false);
       if (inputRef.current) inputRef.current.value = "";
     }
   }
@@ -56,7 +66,7 @@ export function ImageUploader({
       <div
         onDragOver={(event) => {
           event.preventDefault();
-          setDragging(true);
+          if (!disabled && !uploading) setDragging(true);
         }}
         onDragLeave={() => setDragging(false)}
         onDrop={(event) => {
@@ -75,6 +85,7 @@ export function ImageUploader({
           ref={inputRef}
           id={id}
           type="file"
+          disabled={disabled || uploading}
           accept="image/*"
           multiple={multiple}
           onChange={(event) => void handleFiles(event.target.files)}
@@ -98,7 +109,7 @@ export function ImageUploader({
             type="button"
             variant="outline"
             size="sm"
-            disabled={uploading}
+            disabled={disabled || uploading}
             onClick={() => inputRef.current?.click()}
           >
             <UploadIcon />
@@ -114,7 +125,7 @@ export function ImageUploader({
       {value.length > 0 && (
         <ul className="flex flex-wrap gap-2.5">
           {value.map((url, index) => (
-            <li key={`${url}-${index}`} className="relative">
+            <li key={`${url}-${index}`} className="relative space-y-2">
               <div className="relative size-20 overflow-hidden rounded-lg border border-border bg-panel-strong">
                 <Image
                   src={url}
@@ -126,12 +137,23 @@ export function ImageUploader({
               </div>
               <button
                 type="button"
+                disabled={disabled || uploading}
                 onClick={() => onChange(value.filter((_, i) => i !== index))}
                 aria-label="Remove image"
                 className="absolute -right-1.5 -top-1.5 grid size-6 place-items-center rounded-full border border-border bg-background text-destructive transition-colors hover:bg-destructive hover:text-destructive-foreground"
               >
                 <TrashIcon className="size-3" />
               </button>
+              {onMakeCover && (
+                <button
+                  type="button"
+                  disabled={activeCover === url || disabled || uploading}
+                  className="block min-h-8 text-xs font-medium text-cyan-brand hover:underline disabled:text-muted-foreground"
+                  onClick={() => onMakeCover(url)}
+                >
+                  {activeCover === url ? "Cover image" : "Set as cover"}
+                </button>
+              )}
             </li>
           ))}
         </ul>

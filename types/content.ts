@@ -103,6 +103,8 @@ export type ProjectData = {
   serverLink: string;
   skills: string[];
   PhotoUrl: string;
+  coverType: "image" | "video";
+  coverVideo: string;
   projectSS: string[];
   status: "special" | "normal";
   category: ProjectCategory;

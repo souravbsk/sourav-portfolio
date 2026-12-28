@@ -17,6 +17,7 @@ import { ProjectDialog } from "@/components/projects/project-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { apiRequest } from "@/lib/admin-client";
+import { projectPoster } from "@/lib/project-media";
 import { selectedWork } from "@/lib/selected-work";
 import { cn, externalHref, stripHtml, truncate } from "@/lib/utils";
 import type { ProjectData } from "@/types/content";
@@ -97,9 +98,9 @@ export function AdminProjectList({ projects }: { projects: ProjectData[] }) {
             </button>
 
             <div className="relative size-14 shrink-0 overflow-hidden rounded-lg border border-border bg-panel-strong">
-              {project.PhotoUrl ? (
+              {projectPoster(project) ? (
                 <Image
-                  src={project.PhotoUrl}
+                  src={projectPoster(project)}
                   alt=""
                   fill
                   sizes="56px"
@@ -126,6 +127,7 @@ export function AdminProjectList({ projects }: { projects: ProjectData[] }) {
                 <Badge variant="cyan">
                   {project === showcase[0] ? "Homepage lead" : `Slider #${showcase.indexOf(project) + 1}`}
                 </Badge>
+                {project.coverType === "video" && <Badge variant="outline">Video cover</Badge>}
                 {project.status === "special" && (
                   <Badge variant="violet">Featured</Badge>
                 )}

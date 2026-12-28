@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 
 import { useMediaQuery } from "@/hooks/use-media-query";
+import { ProjectVideo } from "@/components/projects/project-video";
+import { videoCover } from "@/lib/project-media";
 import { cn, stripHtml, truncate } from "@/lib/utils";
 import type { ProjectData } from "@/types/content";
 
@@ -36,12 +38,14 @@ export function ProjectCard({
   priority = false,
   index = 0,
   fitLabel,
+  videoSuspended = false,
 }: {
   project: ProjectData;
   onOpen: (project: ProjectData) => void;
   priority?: boolean;
   index?: number;
   fitLabel?: string;
+  videoSuspended?: boolean;
 }) {
   const isSpecial = project.status === "special";
   const images = projectImages(project);
@@ -73,6 +77,8 @@ export function ProjectCard({
         }}
       />
       <ProjectCardSlider
+        project={project}
+        videoSuspended={videoSuspended}
         key={images.join("\0")}
         images={images}
         title={project.title}
@@ -134,22 +140,27 @@ export function ProjectCard({
 }
 
 function ProjectCardSlider({
+  project,
   images,
   title,
   indexLabel,
   priority,
   onOpen,
+  videoSuspended,
 }: {
+  project: ProjectData;
   images: string[];
   title: string;
   indexLabel: string;
   priority: boolean;
   onOpen: () => void;
+  videoSuspended: boolean;
 }) {
   const [slide, setSlide] = useState(0);
   const [paused, setPaused] = useState(false);
   const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
-  const count = images.length;
+  const video = videoCover(project);
+  const count = video ? 1 : images.length;
 
   const step = useCallback(
     (delta: number) => {
@@ -178,25 +189,26 @@ function ProjectCardSlider({
         </div>
       ) : (
         <>
-          <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.04]">
-            {images.map((src, imageIndex) => (
-              <Image
-                key={`${src}-${imageIndex}`}
-                src={src}
-                alt={`${title} screenshot ${imageIndex + 1} of ${count}`}
-                fill
-                priority={priority && imageIndex === 0}
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 420px"
-                className={cn(
-                  "object-cover object-top transition-opacity duration-700 ease-out",
-                  imageIndex === slide
-                    ? "z-1 opacity-100"
-                    : "z-0 opacity-0",
-                )}
-              />
-            ))}
-          </div>
-
+          {video ? (
+            <ProjectVideo key={video} project={project} suspended={videoSuspended} controlClassName="top-auto bottom-3" />
+          ) : (
+            <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.04]">
+              {images.map((src, imageIndex) => (
+                <Image
+                  key={`${src}-${imageIndex}`}
+                  src={src}
+                  alt={`${title} screenshot ${imageIndex + 1} of ${count}`}
+                  fill
+                  priority={priority && imageIndex === 0}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 420px"
+                  className={cn(
+                    "object-cover object-top transition-opacity duration-700 ease-out",
+                    imageIndex === slide ? "z-1 opacity-100" : "z-0 opacity-0",
+                  )}
+                />
+              ))}
+            </div>
+          )}
           <button
             type="button"
             onClick={onOpen}

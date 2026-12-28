@@ -1,4 +1,7 @@
+import { randomUUID } from "node:crypto";
 import { v2 as cloudinary } from "cloudinary";
+
+import { VIDEO_FORMATS } from "@/lib/project-media";
 
 /**
  * Configured from server-only environment variables. None of these carry a
@@ -41,6 +44,21 @@ export const ALLOWED_UPLOAD_TYPES = [
 ];
 
 export const RESUME_PUBLIC_ID = `${UPLOAD_FOLDER}/resume`;
+
+export function signedProjectVideoUpload() {
+  const cloud = getCloudinary();
+  const fields = cloud.utils.sign_request({
+    timestamp: Math.floor(Date.now() / 1000),
+    public_id: `${UPLOAD_FOLDER}/project-covers/${randomUUID()}`,
+    overwrite: "false",
+    allowed_formats: VIDEO_FORMATS.join(","),
+  });
+
+  return {
+    endpoint: `https://api.cloudinary.com/v1_1/${cloud.config().cloud_name}/video/upload`,
+    fields,
+  };
+}
 
 export async function uploadBuffer(
   buffer: Buffer,

@@ -13,15 +13,13 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 import { ProjectDialog } from "@/components/projects/project-dialog";
+import { ProjectVideo } from "@/components/projects/project-video";
 import { Button } from "@/components/ui/button";
 import { useMediaQuery } from "@/hooks/use-media-query";
+import { projectPoster, videoCover } from "@/lib/project-media";
 import { projectGroup, projectGroups } from "@/lib/selected-work";
 import { cn, externalHref, stripHtml, truncate } from "@/lib/utils";
 import type { ProjectData } from "@/types/content";
-
-function cover(project: ProjectData) {
-  return project.PhotoUrl || project.projectSS[0];
-}
 
 export function ProjectShowcase({ projects }: { projects: ProjectData[] }) {
   const [filter, setFilter] = useState("All");
@@ -68,7 +66,8 @@ function ProjectCarousel({ projects }: { projects: ProjectData[] }) {
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
   const behavior = reduced ? "instant" : "smooth";
   const project = projects[index] ?? projects[0];
-  const screenshot = cover(project);
+  const screenshot = projectPoster(project);
+  const video = videoCover(project);
   const description = stripHtml(project.description);
   const summary =
     project.outcome ||
@@ -143,15 +142,13 @@ function ProjectCarousel({ projects }: { projects: ProjectData[] }) {
   return (
     <>
       <div ref={stage} data-project-preview className="grid items-center gap-6 md:grid-cols-[1.45fr_1fr] md:gap-9 lg:gap-14">
-        <button
-          type="button"
-          aria-label={`Open details for ${project.title}`}
-          aria-haspopup="dialog"
-          onClick={() => setOpen(true)}
+        <div
           className="project-stage group relative grid aspect-[1.6] w-full cursor-pointer place-items-center overflow-hidden rounded-2xl md:aspect-[1.42] lg:aspect-[1.55] lg:rounded-3xl"
         >
-          <span data-slide className="relative block aspect-[1.84] w-[87%] overflow-hidden rounded-lg bg-panel-strong shadow-[0_24px_55px_-12px_#061332aa] ring-1 ring-white/40 md:rounded-xl">
-            {screenshot ? (
+          <div data-slide className="pointer-events-none relative z-20 aspect-[1.84] w-[87%] overflow-hidden rounded-lg bg-panel-strong shadow-[0_24px_55px_-12px_#061332aa] ring-1 ring-white/40 md:rounded-xl">
+            {video ? (
+              <ProjectVideo key={video} project={project} suspended={open} />
+            ) : screenshot ? (
               <Image
                 key={screenshot}
                 src={screenshot}
@@ -164,11 +161,18 @@ function ProjectCarousel({ projects }: { projects: ProjectData[] }) {
             ) : (
               <span className="grid h-full place-items-center"><ImageIcon /></span>
             )}
-          </span>
-          <span className="absolute right-3 bottom-3 grid size-10 place-items-center rounded-full border border-white/25 bg-slate-950/85 text-white transition-colors group-hover:bg-slate-950 md:right-5 md:bottom-5 md:size-12">
+          </div>
+          <span aria-hidden className="pointer-events-none absolute right-3 bottom-3 z-20 grid size-10 place-items-center rounded-full border border-white/25 bg-slate-950/85 text-white transition-colors group-hover:bg-slate-950 md:right-5 md:bottom-5 md:size-12">
             <ArrowUpRightIcon className="size-5" />
           </span>
-        </button>
+          <button
+            type="button"
+            aria-label={`Open details for ${project.title}`}
+            aria-haspopup="dialog"
+            className="absolute inset-0 z-10 cursor-pointer focus-visible:-outline-offset-4"
+            onClick={() => setOpen(true)}
+          />
+        </div>
 
         <div className="min-w-0">
           <div className="mb-4 flex items-center justify-between gap-3">
@@ -253,7 +257,7 @@ function ProjectCarousel({ projects }: { projects: ProjectData[] }) {
             onPointerCancel={() => { drag.current = null; }}
           >
             {projects.map((item, position) => {
-              const image = cover(item);
+              const image = projectPoster(item);
               return (
                 <button
                   type="button"

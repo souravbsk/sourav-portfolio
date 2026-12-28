@@ -182,6 +182,8 @@ function normaliseProjects(docs: unknown[]): ProjectData[] {
     skills: Array.isArray(doc.skills) ? (doc.skills as string[]) : [],
     PhotoUrl:
       (doc.PhotoUrl as string) || (doc.photoUrl as string) || "",
+    coverType: doc.coverType === "video" && doc.coverVideo ? "video" : "image",
+    coverVideo: (doc.coverVideo as string) || "",
     projectSS: Array.isArray(doc.projectSS) ? (doc.projectSS as string[]) : [],
     status: (doc.status as ProjectData["status"]) ?? "normal",
     category: (doc.category as ProjectData["category"]) ?? "react",

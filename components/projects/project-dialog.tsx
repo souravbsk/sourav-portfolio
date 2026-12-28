@@ -7,6 +7,7 @@ import { ExternalLinkIcon, SparklesIcon, XIcon } from "lucide-react";
 
 import { GithubIcon } from "@/components/site/brand-icons";
 import { ProjectGallery } from "@/components/projects/project-gallery";
+import { ProjectVideo } from "@/components/projects/project-video";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,6 +17,7 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { projectPoster, videoCover } from "@/lib/project-media";
 import { cn, externalHref } from "@/lib/utils";
 import type { ProjectData } from "@/types/content";
 
@@ -26,7 +28,8 @@ export function ProjectDialog({
   project: ProjectData | null;
   onOpenChange: (open: boolean) => void;
 }) {
-  const hero = project?.PhotoUrl || project?.projectSS[0] || "";
+  const hero = project && projectPoster(project);
+  const video = project && videoCover(project);
 
   const opener = useRef<HTMLElement | null>(null);
 
@@ -80,7 +83,9 @@ export function ProjectDialog({
             </DialogClose>
 
             <div className="relative isolate min-h-44 shrink-0 overflow-hidden md:min-h-56">
-              {hero && (
+              {video ? (
+                <ProjectVideo key={video} project={project} />
+              ) : hero && (
                 <Image
                   src={hero}
                   alt=""

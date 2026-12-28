@@ -16,6 +16,8 @@ const projectSchema = new Schema(
     // Capital "P" is deliberate: every document written by the previous version
     // of this site uses `PhotoUrl`, and renaming it would blank every image.
     PhotoUrl: { type: String, default: "" },
+    coverType: { type: String, enum: ["image", "video"], default: "image" },
+    coverVideo: { type: String, default: "", trim: true, maxlength: 600 },
     // A handful of documents may predate that spelling.
     photoUrl: { type: String, default: undefined },
 
